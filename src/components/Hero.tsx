@@ -1,7 +1,10 @@
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
+import { useLanguage } from '../LanguageContext';
 
 export default function Hero() {
+  const { t } = useLanguage();
+  
   return (
     <section id="home" className="relative h-screen w-full flex items-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -24,14 +27,14 @@ export default function Hero() {
             transition={{ duration: 0.8 }}
           >
             <span className="text-gold font-medium tracking-[0.3em] uppercase mb-4 block">
-              Welcome to Luxury
+              {t('hero.welcome')}
             </span>
-            <h1 className="font-serif text-5xl md:text-8xl font-bold leading-tight mb-6">
-              Look <span className="text-gold italic">Beautiful</span>,<br />
-              Feel <span className="text-gold italic">Confident</span>
+            <h1 className="font-serif text-4xl sm:text-6xl md:text-8xl font-bold leading-tight mb-6">
+              {t('hero.title1')} <span className="text-gold italic">{t('hero.title2')}</span>,<br />
+              {t('hero.title3')} <span className="text-gold italic">{t('hero.title4')}</span>
             </h1>
-            <p className="text-gray-300 text-lg md:text-2xl mb-10 max-w-xl font-light leading-relaxed">
-              Experience the finest hair care and styling in Atlanta. Our expert stylists are here to transform your look and boost your confidence.
+            <p className="text-gray-300 text-base md:text-2xl mb-10 max-w-xl font-light leading-relaxed">
+              {t('hero.subtitle')}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
@@ -39,14 +42,14 @@ export default function Hero() {
                 href="#booking"
                 className="group bg-gold hover:bg-gold-light text-black px-8 py-4 rounded-full font-bold flex items-center justify-center gap-2 transition-all transform hover:scale-105"
               >
-                Book Appointment Now
+                {t('hero.ctaBook')}
                 <ArrowRight className="group-hover:translate-x-1 transition-transform" />
               </a>
               <a
                 href="#services"
                 className="bg-transparent border border-white/30 hover:border-gold hover:text-gold px-8 py-4 rounded-full font-bold text-center transition-all"
               >
-                Explore Services
+                {t('hero.ctaExplore')}
               </a>
             </div>
           </motion.div>
@@ -59,7 +62,7 @@ export default function Hero() {
         transition={{ duration: 2, repeat: Infinity }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gold/60"
       >
-        <span className="text-[10px] uppercase tracking-widest">Scroll</span>
+        <span className="text-[10px] uppercase tracking-widest">{t('hero.scroll')}</span>
         <div className="w-px h-12 bg-gold/30" />
       </motion.div>
     </section>

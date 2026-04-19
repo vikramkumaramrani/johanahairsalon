@@ -1,19 +1,21 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Scissors } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-
-const NAV_LINKS = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Services', href: '#services' },
-  { name: 'Gallery', href: '#gallery' },
-  { name: 'Booking', href: '#booking' },
-  { name: 'Contact', href: '#contact' },
-];
+import { useLanguage } from '../LanguageContext';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
+
+  const NAV_LINKS = [
+    { name: t('nav.home'), href: '#home' },
+    { name: t('nav.about'), href: '#about' },
+    { name: t('nav.services'), href: '#services' },
+    { name: t('nav.gallery'), href: '#gallery' },
+    { name: t('nav.booking'), href: '#booking' },
+    { name: t('nav.contact'), href: '#contact' },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,7 +37,7 @@ export default function Navbar() {
             <Scissors className="text-black w-6 h-6" />
           </div>
           <span className="font-serif text-2xl font-bold tracking-tight">
-            Johana <span className="text-gold">Hair Salon</span>
+            Johana's <span className="text-gold">Hair Salon</span>
           </span>
         </a>
 
@@ -52,16 +54,26 @@ export default function Navbar() {
           ))}
           
           <div className="flex items-center gap-2 border-l border-white/10 pl-8 ml-2">
-            <button className="text-xs font-bold text-gold">EN</button>
+            <button 
+              onClick={() => setLanguage('en')}
+              className={`text-xs font-bold transition-colors ${language === 'en' ? 'text-gold' : 'text-white/40 hover:text-gold'}`}
+            >
+              EN
+            </button>
             <span className="text-white/20">|</span>
-            <button className="text-xs font-bold text-white/40 hover:text-gold transition-colors">ES</button>
+            <button 
+              onClick={() => setLanguage('es')}
+              className={`text-xs font-bold transition-colors ${language === 'es' ? 'text-gold' : 'text-white/40 hover:text-gold'}`}
+            >
+              ES
+            </button>
           </div>
 
           <a
             href="#booking"
             className="bg-gold hover:bg-gold-light text-black px-6 py-2 rounded-full text-sm font-bold transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-gold/20"
           >
-            Book Now
+            {t('nav.bookNow')}
           </a>
         </div>
 
@@ -94,12 +106,29 @@ export default function Navbar() {
                   {link.name}
                 </a>
               ))}
+              
+              <div className="flex items-center gap-4 py-2 border-y border-white/5 my-2">
+                <span className="text-gray-500 text-xs uppercase tracking-widest font-bold">{t('nav.lang')}:</span>
+                <button 
+                  onClick={() => { setLanguage('en'); setIsOpen(false); }}
+                  className={`text-sm font-bold ${language === 'en' ? 'text-gold' : 'text-white/40'}`}
+                >
+                  English
+                </button>
+                <button 
+                  onClick={() => { setLanguage('es'); setIsOpen(false); }}
+                  className={`text-sm font-bold ${language === 'es' ? 'text-gold' : 'text-white/40'}`}
+                >
+                  Español
+                </button>
+              </div>
+
               <a
                 href="#booking"
                 className="bg-gold text-black px-6 py-3 rounded-full text-center font-bold"
                 onClick={() => setIsOpen(false)}
               >
-                Book Appointment
+                {t('nav.bookNow')}
               </a>
             </div>
           </motion.div>

@@ -1,13 +1,16 @@
 import { useState, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Calendar, Clock, User, Phone, Mail, CheckCircle, ChevronDown, Scissors } from 'lucide-react';
-import { SERVICES } from '../constants';
+import { useLanguage } from '../LanguageContext';
 
 const TIME_SLOTS = [
   '10:00 AM', '11:00 AM', '12:00 PM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM', '05:00 PM', '06:00 PM'
 ];
 
 export default function BookingForm() {
+  const { t } = useLanguage();
+  const services = t('servicesData') as any[];
+  
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -45,14 +48,14 @@ export default function BookingForm() {
     <section id="booking" className="py-24 bg-luxury-black">
       <div className="container mx-auto px-6">
         <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 bg-black border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
+          <div className="grid md:grid-cols-2 gap-0 md:gap-12 bg-black border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
             {/* Info Panel */}
-            <div className="p-10 lg:p-16 bg-gradient-to-br from-gold/10 via-black to-black flex flex-col justify-between">
+            <div className="p-8 md:p-10 lg:p-16 bg-gradient-to-br from-gold/10 via-black to-black flex flex-col justify-between">
               <div>
-                <span className="text-gold font-medium tracking-widest uppercase mb-4 block">Reservation</span>
-                <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6">Schedule Your <br /><span className="text-gold italic">Transformation</span></h2>
-                <p className="text-gray-400 mb-8">
-                  Secure your spot at Johana Hair Salon. Our team is ready to provide you with a world-class experience.
+                <span className="text-gold font-medium tracking-widest uppercase mb-4 block underline underline-offset-8 decoration-gold/20">{t('booking.tag')}</span>
+                <h2 className="font-serif text-3xl md:text-5xl font-bold mb-6 italic">{t('booking.title1')} {t('booking.title2')}</h2>
+                <p className="text-gray-400 mb-8 max-w-sm">
+                  {t('booking.p')}
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-center gap-4 text-gray-300">
@@ -71,13 +74,13 @@ export default function BookingForm() {
               </div>
 
               <div className="mt-12 pt-12 border-t border-white/10">
-                <h4 className="font-bold text-gold uppercase text-xs tracking-[0.2em] mb-4">Location</h4>
+                <h4 className="font-bold text-gold uppercase text-xs tracking-[0.2em] mb-4">{t('booking.location')}</h4>
                 <p className="text-gray-300">Atlanta, Georgia</p>
               </div>
             </div>
 
             {/* Form Panel */}
-            <div className="p-10 lg:p-16 relative">
+            <div className="p-8 md:p-10 lg:p-16 relative">
               <AnimatePresence mode="wait">
                 {isSubmitted ? (
                   <motion.div
@@ -90,9 +93,12 @@ export default function BookingForm() {
                     <div className="w-20 h-20 bg-gold rounded-full flex items-center justify-center mb-6 shadow-glow">
                       <CheckCircle className="text-black w-10 h-10" />
                     </div>
-                    <h3 className="font-serif text-4xl font-bold mb-4">Appointment Requested!</h3>
+                    <h3 className="font-serif text-4xl font-bold mb-4">{t('booking.successTitle')}</h3>
                     <p className="text-gray-400">
-                      Thank you, {formData.name}. We'll contact you shortly to confirm your booking for {formData.date} at {formData.time}.
+                      {t('booking.successP')
+                        .replace('{name}', formData.name)
+                        .replace('{date}', formData.date)
+                        .replace('{time}', formData.time)}
                     </p>
                   </motion.div>
                 ) : (
@@ -109,7 +115,7 @@ export default function BookingForm() {
                         <input
                           required
                           type="text"
-                          placeholder="Your Name"
+                          placeholder={t('booking.form.name')}
                           className="w-full bg-white/5 border border-white/10 rounded-xl px-12 py-4 focus:border-gold focus:outline-none transition-all"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -122,7 +128,7 @@ export default function BookingForm() {
                           <input
                             required
                             type="tel"
-                            placeholder="Phone Number"
+                            placeholder={t('booking.form.phone')}
                             className="w-full bg-white/5 border border-white/10 rounded-xl px-12 py-4 focus:border-gold focus:outline-none transition-all"
                             value={formData.phone}
                             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -133,7 +139,7 @@ export default function BookingForm() {
                           <input
                             required
                             type="email"
-                            placeholder="Email Address"
+                            placeholder={t('booking.form.email')}
                             className="w-full bg-white/5 border border-white/10 rounded-xl px-12 py-4 focus:border-gold focus:outline-none transition-all"
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -151,8 +157,8 @@ export default function BookingForm() {
                           value={formData.serviceId}
                           onChange={(e) => setFormData({ ...formData, serviceId: e.target.value })}
                         >
-                          <option value="" disabled className="bg-black">Select Service</option>
-                          {SERVICES.map(s => (
+                          <option value="" disabled className="bg-black">{t('booking.form.selectService')}</option>
+                          {services.map(s => (
                             <option key={s.id} value={s.id} className="bg-black">{s.name}</option>
                           ))}
                         </select>
@@ -179,7 +185,7 @@ export default function BookingForm() {
                             value={formData.time}
                             onChange={(e) => setFormData({ ...formData, time: e.target.value })}
                           >
-                            <option value="" disabled className="bg-black">Select Time</option>
+                            <option value="" disabled className="bg-black">{t('booking.form.selectTime')}</option>
                             {TIME_SLOTS.map(t => (
                               <option key={t} value={t} className="bg-black">{t}</option>
                             ))}
@@ -197,15 +203,15 @@ export default function BookingForm() {
                       {loading ? (
                         <>
                           <div className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin" />
-                          Processing...
+                          {t('booking.form.processing')}
                         </>
                       ) : (
-                        'Confirm Appointment'
+                        t('booking.form.submit')
                       )}
                     </button>
                     
                     <p className="text-center text-gray-500 text-xs mt-4">
-                      * We will reach out to you via phone or email within 24 hours to confirm your final booking details.
+                      {t('booking.form.note')}
                     </p>
                   </motion.form>
                 )}

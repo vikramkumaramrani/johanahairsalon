@@ -1,28 +1,31 @@
 import { motion } from 'motion/react';
-import { SERVICES } from '../constants';
 import { Scissors } from 'lucide-react';
+import { useLanguage } from '../LanguageContext';
 
 export default function Services() {
+  const { t } = useLanguage();
+  const services = t('servicesData') as any[];
+
   return (
     <section id="services" className="py-24 bg-black">
-      <div className="container mx-auto px-6">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="text-gold font-medium tracking-[0.2em] uppercase mb-4 block">Exquisite Services</span>
-            <h2 className="font-serif text-4xl md:text-6xl font-bold mb-6">Our Specializations</h2>
-            <div className="w-20 h-1 bg-gold mx-auto mb-6" />
-            <p className="text-gray-400">
-              From precision cuts to revolutionary color techniques, our menu is designed to cater to your specific hair needs.
+            <span className="text-gold font-medium tracking-[0.2em] uppercase mb-4 block underline underline-offset-8 decoration-gold/20">{t('services.tag')}</span>
+            <h2 className="font-serif text-3xl md:text-6xl font-bold mb-4 md:mb-6">{t('services.title')}</h2>
+            <div className="w-16 md:w-20 h-1 bg-gold mx-auto mb-4 md:mb-6" />
+            <p className="text-gray-400 text-sm md:text-base">
+              {t('services.p')}
             </p>
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {SERVICES.map((service, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {services.map((service, idx) => (
             <motion.div
               key={service.id}
               initial={{ opacity: 0, y: 30 }}
@@ -50,12 +53,12 @@ export default function Services() {
                   {service.description}
                 </p>
                 <div className="flex items-center justify-between">
-                  {service.price && <span className="text-gold font-bold">Starts from {service.price}</span>}
+                  {service.price && <span className="text-gold font-bold">{t('services.startsFrom')} {service.price}</span>}
                   <a
                     href="#booking"
                     className="flex items-center gap-2 text-white font-bold text-sm hover:text-gold transition-colors ml-auto"
                   >
-                    BOOK NOW <Scissors size={14} />
+                    {t('services.bookNow')} <Scissors size={14} />
                   </a>
                 </div>
               </div>

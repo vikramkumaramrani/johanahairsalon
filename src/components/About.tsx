@@ -1,14 +1,17 @@
 import { motion } from 'motion/react';
 import { Award, Users, ShieldCheck, Sparkles } from 'lucide-react';
-
-const STATS = [
-  { icon: Users, label: 'Happy Clients', value: '5000+' },
-  { icon: Award, label: 'Years Experience', value: '15+' },
-  { icon: ShieldCheck, label: 'Quality Service', value: '100%' },
-  { icon: Sparkles, label: 'Expert Stylists', value: '10+' },
-];
+import { useLanguage } from '../LanguageContext';
 
 export default function About() {
+  const { t } = useLanguage();
+
+  const STATS = [
+    { icon: Users, label: t('about.stats.clients'), value: '5000+' },
+    { icon: Award, label: t('about.stats.years'), value: '15+' },
+    { icon: ShieldCheck, label: t('about.stats.quality'), value: '100%' },
+    { icon: Sparkles, label: t('about.stats.stylists'), value: '10+' },
+  ];
+
   return (
     <section id="about" className="py-24 bg-luxury-black relative overflow-hidden">
       {/* Decorative background element */}
@@ -23,7 +26,7 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="relative"
           >
-            <div className="aspect-[4/5] rounded-2xl overflow-hidden border-gold-subtle">
+            <div className="aspect-[4/5] md:aspect-[4/5] rounded-2xl overflow-hidden border-gold-subtle">
               <img
                 src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&q=80&w=800"
                 alt="Johana Hair Salon Experience"
@@ -31,10 +34,10 @@ export default function About() {
                 referrerPolicy="no-referrer"
               />
             </div>
-            {/* Floating accent card */}
-            <div className="absolute -bottom-8 -right-8 bg-gold p-8 rounded-xl shadow-2xl hidden lg:block">
-              <span className="text-black font-serif text-4xl font-bold block">15+</span>
-              <span className="text-black/80 font-medium text-sm">Years of Excellence</span>
+            {/* Floating accent card - Hidden on mobile, shown on large screens */}
+            <div className="absolute -bottom-8 -right-8 bg-gold p-6 md:p-8 rounded-xl shadow-2xl hidden md:block">
+              <span className="text-black font-serif text-3xl md:text-4xl font-bold block">15+</span>
+              <span className="text-black/80 font-medium text-xs md:text-sm">{t('about.stats.yearsLabel')}</span>
             </div>
           </motion.div>
 
@@ -43,21 +46,22 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
+            className="text-center md:text-left"
           >
             <span className="text-gold font-medium tracking-widest uppercase mb-4 block underline-offset-8 underline decoration-gold/30">
-              Our Story
+              {t('about.title')}
             </span>
-            <h2 className="font-serif text-4xl md:text-5xl font-bold mb-8 leading-tight">
-              Crafting Confidence Through <span className="text-gold italic">Artistic Haircare</span>
+            <h2 className="font-serif text-3xl md:text-5xl font-bold mb-6 md:mb-8 leading-tight">
+              {t('about.heading1')} <span className="text-gold italic">{t('about.heading2')}</span>
             </h2>
-            <p className="text-gray-400 text-lg mb-8 leading-relaxed">
-              At Johana Hair Salon, we believe that your hair is your ultimate accessory. Founded in Atlanta, our salon has been a beacon of luxury and style for over 15 years. 
+            <p className="text-gray-400 text-base md:text-lg mb-6 md:mb-8 leading-relaxed">
+              {t('about.p1')}
             </p>
-            <p className="text-gray-400 text-lg mb-10 leading-relaxed">
-              Our professional team is dedicated to providing high-quality services using premium products like L'Oréal and Matrix. We don't just cut hair; we curate experiences that leave you feeling empowered and radiant.
+            <p className="text-gray-400 text-base md:text-lg mb-8 md:mb-10 leading-relaxed">
+              {t('about.p2')}
             </p>
 
-            <div className="grid grid-cols-2 gap-8">
+            <div className="grid grid-cols-2 gap-4 md:gap-8">
               {STATS.map((stat, idx) => (
                 <div key={idx} className="flex flex-col gap-2">
                   <div className="flex items-center gap-3 text-gold">

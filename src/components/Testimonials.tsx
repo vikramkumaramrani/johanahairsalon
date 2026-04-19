@@ -1,20 +1,22 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
-import { TESTIMONIALS } from '../constants';
+import { useLanguage } from '../LanguageContext';
 
 export default function Testimonials() {
+  const { t } = useLanguage();
+  const testimonials = t('testimonialsData') as any[];
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % TESTIMONIALS.length);
+      setCurrent((prev) => (prev + 1) % testimonials.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [testimonials.length]);
 
-  const next = () => setCurrent((prev) => (prev + 1) % TESTIMONIALS.length);
-  const prev = () => setCurrent((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+  const next = () => setCurrent((prev) => (prev + 1) % testimonials.length);
+  const prev = () => setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length);
 
   return (
     <section className="py-24 bg-luxury-black relative overflow-hidden">
@@ -24,8 +26,8 @@ export default function Testimonials() {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16 underline underline-offset-8 decoration-gold/20">
-          <span className="text-gold font-medium tracking-widest uppercase mb-4 block">Kind Words</span>
-          <h2 className="font-serif text-4xl md:text-5xl font-bold">Client Testimonials</h2>
+          <span className="text-gold font-medium tracking-widest uppercase mb-4 block">{t('testimonials.tag')}</span>
+          <h2 className="font-serif text-4xl md:text-5xl font-bold">{t('testimonials.title')}</h2>
         </div>
 
         <div className="max-w-4xl mx-auto relative">
@@ -38,7 +40,7 @@ export default function Testimonials() {
               className="bg-black border border-white/5 p-8 md:p-16 rounded-[40px] text-center shadow-2xl"
             >
               <div className="flex justify-center gap-1 mb-8">
-                {[...Array(TESTIMONIALS[current].rating)].map((_, i) => (
+                {[...Array(testimonials[current].rating)].map((_, i) => (
                   <Star key={i} size={20} className="fill-gold text-gold" />
                 ))}
               </div>
@@ -46,13 +48,13 @@ export default function Testimonials() {
               <Quote className="mx-auto w-12 h-12 text-gold/30 mb-8" />
               
               <p className="font-serif text-2xl md:text-3xl italic leading-relaxed text-gray-200 mb-10">
-                "{TESTIMONIALS[current].review}"
+                "{testimonials[current].review}"
               </p>
               
               <div className="h-px w-20 bg-gold/30 mx-auto mb-8" />
               
               <h4 className="font-bold text-xl uppercase tracking-widest text-gold">
-                {TESTIMONIALS[current].name}
+                {testimonials[current].name}
               </h4>
             </motion.div>
           </AnimatePresence>
@@ -66,7 +68,7 @@ export default function Testimonials() {
               <ChevronLeft size={24} />
             </button>
             <div className="flex gap-2">
-              {TESTIMONIALS.map((_, i) => (
+              {testimonials.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setCurrent(i)}

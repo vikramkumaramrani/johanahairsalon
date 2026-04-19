@@ -1,8 +1,11 @@
 import { motion } from 'motion/react';
 import { Mail, Phone, MapPin, Send, Instagram, Facebook, Clock } from 'lucide-react';
-import { BUSINESS_HOURS } from '../constants';
+import { useLanguage } from '../LanguageContext';
 
 export default function Contact() {
+  const { t } = useLanguage();
+  const businessHours = t('hoursData') as any[];
+
   return (
     <section id="contact" className="py-24 bg-black">
       <div className="container mx-auto px-6">
@@ -13,8 +16,8 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <span className="text-gold font-medium tracking-widest uppercase mb-4 block underline underline-offset-8 decoration-gold/20">Get In Touch</span>
-            <h2 className="font-serif text-4xl md:text-6xl font-bold mb-8 italic">Contact Us</h2>
+            <span className="text-gold font-medium tracking-widest uppercase mb-4 block underline underline-offset-8 decoration-gold/20">{t('contact.tag')}</span>
+            <h2 className="font-serif text-4xl md:text-6xl font-bold mb-8 italic">{t('contact.title')}</h2>
             
             <div className="space-y-10">
               <div className="flex gap-6">
@@ -22,9 +25,9 @@ export default function Contact() {
                   <MapPin size={24} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg mb-2 uppercase tracking-wide">Our Location</h4>
-                  <p className="text-gray-400">Atlanta, Georgia</p>
-                  <p className="text-gray-400 text-sm">30303 - Downtown District</p>
+                  <h4 className="font-bold text-lg mb-2 uppercase tracking-wide">{t('contact.location')}</h4>
+                  <p className="text-gray-400">{t('contact.address')}</p>
+                  <p className="text-gray-400 text-sm">{t('contact.addressSub')}</p>
                 </div>
               </div>
 
@@ -33,12 +36,12 @@ export default function Contact() {
                   <Clock size={24} />
                 </div>
                 <div className="w-full">
-                  <h4 className="font-bold text-lg mb-4 uppercase tracking-wide">Business Hours</h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-2">
-                    {BUSINESS_HOURS.map((item) => (
-                      <div key={item.day} className="flex justify-between border-b border-white/5 pb-1">
-                        <span className="text-gray-300 text-sm">{item.day}</span>
-                        <span className={`text-sm ${item.hours === 'Closed' ? 'text-red-500 font-bold' : 'text-gold'}`}>{item.hours}</span>
+                  <h4 className="font-bold text-lg mb-4 uppercase tracking-wide">{t('contact.hours')}</h4>
+                  <div className="grid grid-cols-1 gap-y-2">
+                    {businessHours.map((item) => (
+                      <div key={item.day} className="flex justify-between border-b border-white/5 pb-1 max-w-sm">
+                        <span className="text-gray-300 text-sm font-medium">{item.day}:</span>
+                        <span className={`text-sm ${item.hours === 'Closed' || item.hours === 'Cerrado' ? 'text-red-500 font-bold' : 'text-gold'}`}>{item.hours}</span>
                       </div>
                     ))}
                   </div>
@@ -50,7 +53,7 @@ export default function Contact() {
                   <Mail size={24} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg mb-2 uppercase tracking-wide">Support</h4>
+                  <h4 className="font-bold text-lg mb-2 uppercase tracking-wide">{t('contact.support')}</h4>
                   <p className="text-gray-400">info@johanahair.com</p>
                   <p className="text-gray-400">support@johanahair.com</p>
                 </div>
@@ -59,9 +62,11 @@ export default function Contact() {
 
             <div className="mt-12 flex gap-4">
                <a href="#" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-gold hover:text-black transition-all">
+                <span className="sr-only">Instagram</span>
                 <Instagram size={20} />
                </a>
                <a href="#" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-gold hover:text-black transition-all">
+                <span className="sr-only">Facebook</span>
                 <Facebook size={20} />
                </a>
             </div>
@@ -78,16 +83,16 @@ export default function Contact() {
               <form className="space-y-4">
                 <input
                   type="text"
-                  placeholder="Full Name"
+                  placeholder={t('contact.form.name')}
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:border-gold focus:outline-none"
                 />
                 <input
                    type="email"
-                   placeholder="Email Address"
+                   placeholder={t('contact.form.email')}
                    className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:border-gold focus:outline-none"
                 />
                 <textarea
-                  placeholder="Your Message"
+                  placeholder={t('contact.form.msg')}
                   rows={4}
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:border-gold focus:outline-none"
                 />
@@ -95,7 +100,7 @@ export default function Contact() {
                   type="submit"
                   className="w-full bg-gold hover:bg-gold-light text-black py-4 rounded-xl font-bold transition-all shadow-lg shadow-gold/20 flex items-center justify-center gap-2"
                 >
-                  Send Message <Send size={18} />
+                  {t('contact.form.submit')} <Send size={18} />
                 </button>
               </form>
             </div>

@@ -11,8 +11,10 @@ import StyleBuilder from './components/StyleBuilder';
 import WhatsAppButton from './components/WhatsAppButton';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Gift } from 'lucide-react';
+import { useLanguage } from './LanguageContext';
 
 export default function App() {
+  const { t } = useLanguage();
   const [showPopup, setShowPopup] = useState(false);
 
   useEffect(() => {
@@ -43,25 +45,36 @@ export default function App() {
         <Contact />
       </main>
 
-      <footer className="bg-luxury-black border-t border-white/5 py-12">
-        <div className="container mx-auto px-6 text-center">
-          <div className="flex flex-col items-center gap-6 mb-8">
-             <div className="w-12 h-12 bg-gold rounded-full flex items-center justify-center">
-               <span className="font-serif text-black font-bold text-xl">J</span>
+      <footer className="bg-luxury-black border-t border-white/5 py-12 md:py-20">
+        <div className="container mx-auto px-6 text-center lg:text-left">
+          <div className="flex flex-col lg:flex-row items-center lg:justify-between gap-8 mb-12">
+             <div className="flex flex-col items-center lg:items-start gap-4">
+               <div className="w-12 h-12 bg-gold rounded-full flex items-center justify-center">
+                 <span className="font-serif text-black font-bold text-xl">J</span>
+               </div>
+               <p className="text-gray-400 max-w-sm">
+                  {t('footer.p')}
+               </p>
              </div>
-             <p className="text-gray-400 max-w-sm">
-                Excellence in haircare and styling since 2010. Your beauty is our professional commitment.
-             </p>
+             
+             <div className="flex flex-wrap justify-center gap-6 md:gap-12 text-xs md:text-sm uppercase tracking-widest font-bold text-gray-500">
+               <a href="#about" className="hover:text-gold transition-colors">{t('nav.about')}</a>
+               <a href="#services" className="hover:text-gold transition-colors">{t('nav.services')}</a>
+               <a href="#gallery" className="hover:text-gold transition-colors">{t('nav.gallery')}</a>
+               <a href="#booking" className="hover:text-gold transition-colors">{t('nav.booking')}</a>
+               <a href="#contact" className="hover:text-gold transition-colors">{t('nav.contact')}</a>
+             </div>
           </div>
-          <div className="flex flex-wrap justify-center gap-8 mb-8 text-sm uppercase tracking-widest font-medium text-gray-500">
-             <a href="#about" className="hover:text-gold transition-colors">About</a>
-             <a href="#services" className="hover:text-gold transition-colors">Services</a>
-             <a href="#booking" className="hover:text-gold transition-colors">Booking</a>
-             <a href="#contact" className="hover:text-gold transition-colors">Contact</a>
+          
+          <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-gray-600 text-[10px] md:text-xs">
+              © {new Date().getFullYear()} Johana Hair Salon. {t('footer.rights')}
+            </p>
+            <div className="flex gap-4 text-gray-600 text-[10px] md:text-xs">
+              <a href="#" className="hover:text-gold">{t('footer.privacy')}</a>
+              <a href="#" className="hover:text-gold">{t('footer.terms')}</a>
+            </div>
           </div>
-          <p className="text-gray-600 text-xs">
-            © {new Date().getFullYear()} Johana Hair Salon. All rights reserved. Designed for Excellence.
-          </p>
         </div>
       </footer>
 
@@ -91,23 +104,23 @@ export default function App() {
                 <div className="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center text-gold mb-6 border border-gold/30">
                   <Gift size={32} />
                 </div>
-                <span className="text-gold font-bold uppercase tracking-[0.2em] text-xs mb-2">Welcome Special</span>
-                <h3 className="font-serif text-3xl font-bold mb-4 italic">10% OFF Your First Visit</h3>
+                <span className="text-gold font-bold uppercase tracking-[0.2em] text-xs mb-2">{t('popup.tag')}</span>
+                <h3 className="font-serif text-3xl font-bold mb-4 italic">{t('popup.title')}</h3>
                 <p className="text-gray-400 mb-8 leading-relaxed">
-                  Join the Johana family and experience luxury for less. Book your first appointment today and mention this offer.
+                  {t('popup.p')}
                 </p>
                 <a
                   href="#booking"
                   onClick={dismissPopup}
                   className="w-full bg-gold hover:bg-gold-light text-black py-4 rounded-xl font-bold transition-all shadow-lg shadow-gold/20 inline-block text-center"
                 >
-                  Claim My Discount
+                  {t('popup.cta')}
                 </a>
                 <button
                    onClick={dismissPopup}
                    className="mt-4 text-gray-500 hover:text-gray-300 text-sm font-medium transition-colors"
                 >
-                  Maybe Later
+                  {t('popup.later')}
                 </button>
               </div>
             </div>
